@@ -121,7 +121,17 @@ def ciclar(J, n):
     }
 
 
+def verificar_reposo(J=500.0, t_reposo=300.0):
+    """Paso 6: con corriente cero, el arrastre electro-osmótico debe ser cero."""
+    cell, y, yp = construir_celda(0.5, "galvanostatico", +J)
+    y, yp = cambiar_operacion(cell, y, "galvanostatico", 0.0)      # tramo de reposo, i = 0
+    sol = integrar(cell, y, yp, t_reposo)
+    f = flujos_agua_membrana(cell, sol.y[:, -1], sol.t[-1])
+    return np.max(np.abs(f["N_eod"]))
+
+
 if __name__ == "__main__":
+    print(f"i = 0: máx |N_eod| = {verificar_reposo():.3e} mol/m2/s")
     res = ciclar(500.0, 1)
 
     i_fin = res["fin_ciclo"][0]
