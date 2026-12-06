@@ -1,0 +1,7 @@
+# Versiones exactas del ambiente conda "rfb2" usado para correr P28_ciclado.py,
+# P28_resultados_n35.py, P28_paso8_estrategia.py y P28_verificacion_formula.py.
+# Python 3.11.13
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+solve_dae==0.2.4
