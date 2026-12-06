@@ -20,6 +20,10 @@ Uso típico (desde tutoriales/, después de correr ciclar):
 
     from estrategias_agua import aplicar_estrategia
     eventos, volumen_total, V = aplicar_estrategia(res["t"], res["agua_acumulada"], theta=0.01)
+
+Limitación declarada: el modelo (rfbmodel1D) mantiene el volumen del tanque constante
+(dV/dt = 0 en tank_residual); por eso esta estrategia se evalúa a posteriori, sobre una
+serie de agua acumulada ya simulada, y no realimenta el volumen de vuelta al solver.
 """
 import numpy as np
 
