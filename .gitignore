@@ -67,3 +67,10 @@ prompts/
 # Generated figures
 figures/*
 !figures/.gitkeep
+
+.DS_Store
+!resultados/
+!resultados/*.npz
+!resultados/*.png
+!resultados/*.csv
+!resultados/*.md
