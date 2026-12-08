@@ -1,0 +1,4 @@
+J_Apm2,n_tramos,tramos_error_mayor_1pct,error_balance_max_pct,error_vs_flujo_bruto_max_pct,catodo_mas_anodo_final_mL
+250,70,0,0.64,0.006908,0.0089
+500,70,0,0.55,0.02506,0.011
+1000,70,1,8.97,0.082374,0.0157

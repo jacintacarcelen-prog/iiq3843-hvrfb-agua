@@ -189,7 +189,9 @@ def mecanismo_dominante(t, N_dif_medio, N_eod_medio, fin_tramo):
     tiempo se repite, porque la corriente cambia de golpe ahí) al tramo
     SIGUIENTE, así que cada tramo "viejo" perdía su propio último intervalo de
     integración — justo el más grande, porque el solver da pasos más largos al
-    final de cada tramo. Eso subestimaba el agua movida hasta en un 60 %.
+    final de cada tramo. Eso subestimaba el agua movida hasta un 41 % (medido
+    sobre los 35 ciclos de resultados/P28_n35_J*.npz; peor caso: J=250,
+    descarga, arrastre).
 
     t, N_dif_medio, N_eod_medio, fin_tramo: arreglos que devuelve ciclar.
 

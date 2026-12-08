@@ -12,7 +12,7 @@ es un supuesto operativo de la instalación, no algo que el código deba decidir
 No modifica rfbmodel1D ni iiq3843_utils.py. Requiere que ya existan los .npz de
 resultados/ (correr primero P28_resultados_n35.py, ~45 min).
 
-    python tutoriales/P28_paso8_estrategia.py --ciclos_por_dia 4
+    python tutoriales/P28_paso8_estrategia.py --ciclos_por_dia 9
 """
 import argparse
 import sys
@@ -29,7 +29,7 @@ V_W = 1.809e-5     # volumen molar del agua líquida [m3/mol]
 V0 = 0.5e-3        # volumen del tanque de catolito [m3] (0.5 L)
 CORRIENTES = (250.0, 500.0, 1000.0)
 N_CICLOS = 35
-CICLO_INICIO_ESTABLE = 10   # a partir de qué ciclo se considera régimen estable (ver Etapa A)
+CICLO_INICIO_ESTABLE = 10   # a partir de qué ciclo se considera régimen estable
 
 
 def cargar_resultado(J):
@@ -44,8 +44,8 @@ def cargar_resultado(J):
 
 def agua_por_ciclo_estable(res):
     """Agua ganada por el catolito EN cada ciclo [mL], a partir de CICLO_INICIO_ESTABLE,
-    y su promedio (ver Etapa A, punto 1: no es perfectamente constante, hay una deriva
-    pequeña -- se reporta también la deriva total para que quede declarada)."""
+    y su promedio (no es perfectamente constante, hay una deriva pequeña -- se
+    reporta también la deriva total para que quede declarada)."""
     agua_ciclo = res["agua_acumulada"][res["fin_ciclo"]] * V_W * 1e6   # mL acumulados por ciclo
     incrementos = np.diff(agua_ciclo)                                  # mL ganados EN cada ciclo
     estable = incrementos[CICLO_INICIO_ESTABLE - 2:]                   # ciclo k -> incrementos[k-2]
@@ -55,9 +55,9 @@ def agua_por_ciclo_estable(res):
 
 def resumen_paso8(ciclos_por_dia):
     """Imprime, para cada corriente y cada theta, el agua por ciclo (régimen estable),
-    el agua por día (= agua_por_ciclo * ciclos_por_dia, NO depende de theta -- ver
-    Etapa A, punto 3/4: theta solo determina cada cuánto se interviene), el número de
-    intervenciones por día estimado, y lo observado en los 35 ciclos ya simulados."""
+    el agua por día (= agua_por_ciclo * ciclos_por_dia, NO depende de theta: theta
+    solo determina cada cuánto se interviene), el número de intervenciones por día
+    estimado, y lo observado en los 35 ciclos ya simulados."""
     if ciclos_por_dia <= 0:
         raise ValueError("ciclos_por_dia debe ser > 0 (es un supuesto, declárelo explícito)")
 
