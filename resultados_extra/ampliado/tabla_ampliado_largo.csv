@@ -1,0 +1,5 @@
+J_Apm2,caso,tramo_s,difusion_neta_mL_ciclo,arrastre_neto_mL_ciclo,agua_neta_mL_ciclo,agua_neta_mL_hora,cambio_volumen_pct_final,error_balance_max_pct,deriva_estable_pct,diff_rel_difusion_pct,diff_rel_arrastre_pct,diff_rel_agua_neta_ciclo_pct,diff_rel_agua_neta_hora_pct
+500,2h,7200.0,-4.1332,0.1875,3.9456,0.9864,4.7,0.58,1.02,299.78,307.6,299.42,-0.15
+500,30min_referencia,1800.0,-1.0339,0.046,0.9878,0.9878,6.8771,0.56,3.17,0.0,0.0,0.0,0.0
+1000,2h,7200.0,-3.949,0.7277,3.2213,0.8053,3.9304,25.38,0.44,303.08,305.69,302.5,0.62
+1000,30min_referencia,1800.0,-0.9797,0.1794,0.8003,0.8003,5.6102,20.67,1.37,0.0,0.0,0.0,0.0
