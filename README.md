@@ -88,7 +88,9 @@ descarga (ciclo 1): error de balance de la membrana = 0.55 %
 
 ### Cómo reproducir los resultados
 
-**1. Instalar el entorno.** Necesitas Python 3.11 y las versiones que usé, que están en [requirements-rfb2.txt](requirements-rfb2.txt): numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2 y solve_dae 0.2.4.
+**1. Instalar el entorno**
+
+Necesitas Python 3.11 y las versiones que están en [requirements-rfb2.txt](requirements-rfb2.txt): numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2 y solve_dae 0.2.4.
 
 ```bash
 conda create -n rfb2 python=3.11
@@ -97,16 +99,36 @@ pip install -r requirements-rfb2.txt
 pip install -e .
 ```
 
-**2. Correr los scripts.** Desde la raíz del repositorio y en este orden:
+**2. Comandos**
 
-| Comando | Qué obtienes | Tiempo aproximado |
-|---|---|---|
-| `python tutoriales/P28_verificacion_formula.py` | Verificación de la fórmula del flujo (se imprime en pantalla) | segundos |
-| `python tutoriales/P28_ciclado.py` | Figuras de los mecanismos y del agua acumulada en 3 ciclos (`resultados/P28_fig1_mecanismos.png`, `P28_fig2_ciclos.png`) y las líneas de verificación del ciclo 1 | 4 min |
-| `python tutoriales/P28_resultados_n35.py` | Simulación de 35 ciclos a 250, 500 y 1000 A/m² (`resultados/P28_n35_J*.npz`) | 45 min |
-| `python tutoriales/P28_tablas.py --ciclos_por_dia 9 --precio_clp_m3 2222.52` | Tablas en `resultados/`: balance de agua (`tabla1_balance`, `tabla1_por_tramo`), agua por ciclo, comparación y Tabla 2 de agua y costo por día | 5 min |
-| `python tutoriales/P28_figura_principal.py` | Figura principal (`resultados/P28_fig_principal.png`) | segundos |
-| `python resultados_extra/P28_base_vs_nuevo.py` | Tabla y figura de la comparación entre el caso base y el caso nuevo (`resultados_extra/`) | segundos |
+Todos se corren desde la raíz del repositorio.
+
+| Comando | Qué genera |
+|---|---|
+| `python tutoriales/P28_inicio.py` | `resultados/P28_ciclo_agua.png` |
+| `python tutoriales/P28_resultados_n35.py` | `resultados/P28_n35_J250.npz`, `P28_n35_J500.npz`, `P28_n35_J1000.npz` |
+| `python tutoriales/P28_ciclado.py` | `resultados/P28_fig1_mecanismos.png`, `resultados/P28_fig2_ciclos.png` |
+| `python tutoriales/P28_tablas.py --ciclos_por_dia 9 --precio_clp_m3 2222.52` | `resultados/tabla1_balance.md`, `tabla1_por_tramo.md`, `tabla_agua_ciclo.md`, `tabla_comparacion.md`, `tabla2_dia.md` (y sus `.csv`) |
+| `python tutoriales/P28_figura_principal.py` | `resultados/P28_fig_principal.png` |
+| `python resultados_extra/P28_base_vs_nuevo.py` | `resultados_extra/tabla_base_vs_nuevo.md`, `resultados_extra/P28_fig_base_vs_nuevo.png` |
+| `python resultados_extra/ampliado/P28_ampliado.py --extra ambos` | `resultados_extra/ampliado/tabla_ampliado_largo.md`, `P28_fig_extraA_largo.png`, `tabla_ampliado_humedad.md`, `P28_fig_extraB_humedad.png` |
+
+**3. Orden**
+
+1. `P28_inicio.py` (caso base) no depende de nada y no es requisito de ningún otro paso: se puede correr en cualquier momento.
+2. `P28_resultados_n35.py` tampoco depende de nada más que el entorno instalado, pero es requisito de los pasos 4, 5, 6 y 7: hay que correrlo antes que esos cuatro.
+3. `P28_ciclado.py` no depende de ningún otro paso: se puede correr en cualquier momento.
+4. `P28_tablas.py` necesita los `.npz` del paso 2.
+5. `P28_figura_principal.py` necesita los `.npz` del paso 2.
+6. `P28_base_vs_nuevo.py` necesita los `.npz` del paso 2 **y** `resultados/tabla2_dia.csv` del paso 4: correrlo después de esos dos.
+7. `P28_ampliado.py` necesita los `.npz` del paso 2 (no necesita el paso 4).
+
+**4. Caso base y caso nuevo**
+
+- **Caso base** (código recibido, sin modificar): `tutoriales/P28_inicio.py`.
+- **Caso nuevo** (todo lo que agregué yo encima del código recibido): `P28_resultados_n35.py`, `P28_ciclado.py`, `P28_tablas.py`, `P28_figura_principal.py`, `P28_base_vs_nuevo.py`, `P28_ampliado.py`.
+
+La única corrección que toqué dentro de `rfbmodel1D/` (`submesh.py`) es anterior a todos estos scripts y se aplica por igual al caso base y al caso nuevo.
 
 
 
@@ -284,8 +306,10 @@ Yufit, V., Hale, B., Matian, M., Mazur, P., & Brandon, N. P. (2013). Development
 
 
 # 9. Declaración IA
+Cloude Code - versión 
 
-## 1. Codigo
+## 1. Codigo 
+Se uso clode code versión  y se fue haceindo paso por paso según los pasos recomendados para cumplir los objetivos. Se usó en modo automatico, por lo que la herramienta modificó directamente el código. 
 
 ## 2. metodos numerricos
 - prompt : ahora que el codigo esta listo necesito entender como se hizo. Solo lee, no modifiques ni crees archivos nuevos ni toques los resultados. tengo que hacer la epxlicacion de motodos numeroicos que incluye decribir como se resuelve cada ecuacion, detallar como se implemento numericamente la modificacion y si geneor problemas de estabilidad o presicion. me puedes decir que problemas de estabilidad o precision aparecieron en la ejecucion del codigo y como se resolvieron las ecuaciones princiapales . no modifiques nada del codigo.
@@ -341,8 +365,95 @@ Suavizados deliberados contra discontinuidades (no un problema sino una prevenci
 
 - para que se usó: lo usé para entnder de que manera cloude code generó los parches al código inical y de que forma se resolveron las ecuaciones para lograr los resultdos. También para verificar si hubo problemas de estabilidad y precisión durante la ejecución. 
 
-- archivos o secciones afectadas: a partir dee sta respuesta redacte con mis palabras la sección de métodos numéricos.
+- archivos o secciones afectadas: a partir de esta respuesta redacte con mis palabras la sección de métodos numéricos.
 
-- Como verifique el resultado: 
+- Como verifique el resultado: Verifiqué que las ecuaciones mencionadas estuvieran en mi modelo matematico para verificar que las ecuaciones que me epxlicaba eran las relevantes para mi modelo. 
 
 ## 3. pasos para ejecutar código
+
+prompt: Solo lee, no modifiques ni crees archivos, y no ejecutes nada.
+
+Voy a subir el link de este repositorio y una persona que no conoce mi proyecto lo va a leer para reproducir mis resultados. Imagina que eres esa persona y solo tienes el repositorio.
+
+Mi README muestra estos resultados:
+- resultados/P28_fig_principal.png y resultados/tabla_agua_ciclo.md
+- resultados/P28_fig1_mecanismos.png
+- resultados/P28_fig2_ciclos.png y resultados_extra/tabla_base_vs_nuevo.md
+- resultados/tabla_comparacion.md y resultados/tabla2_dia.md
+- resultados_extra/ampliado/P28_fig_extraA_largo.png y tabla_ampliado_largo.md
+- resultados_extra/ampliado/P28_fig_extraB_humedad.png y tabla_ampliado_humedad.md
+- resultados_extra/P28_fig_base_vs_nuevo.png
+- resultados/tabla1_balance.md y resultados/tabla1_por_tramo.md
+
+Dame el paso a paso para reproducir TODOS esos resultados, partiendo de cero:
+1. Cómo instalar el entorno (versión de Python y librerías, de dónde salen las versiones).
+2. Qué scripts correr, en qué orden, con qué comando exacto desde la raíz.
+3. Para cada resultado de la lista: qué comando lo genera y cuánto tarda aproximadamente. Si alguno no lo genera ningún script, dímelo.
+4. Qué comandos son del caso base (código recibido sin modificar) y cuáles del caso nuevo.
+
+Después dime con archivo y línea cualquier cosa que impida reproducirlo o que sea confusa: rutas que no existen, archivos que faltan en el repo, scripts que dependen de otro que no se menciona, versiones que no coinciden, o parámetros escritos a mano.
+
+## respuesta: ### Cómo reproducir los resultados
+
+**1. Instalar el entorno**
+
+Necesitas Python 3.11 y las versiones que están en [requirements-rfb2.txt](requirements-rfb2.txt): numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2 y solve_dae 0.2.4.
+
+```bash
+conda create -n rfb2 python=3.11
+conda activate rfb2
+pip install -r requirements-rfb2.txt
+pip install -e .
+```
+
+**2. Comandos**
+
+Todos se corren desde la raíz del repositorio.
+
+| Comando | Qué genera |
+|---|---|
+| `python tutoriales/P28_inicio.py` | `resultados/P28_ciclo_agua.png` |
+| `python tutoriales/P28_resultados_n35.py` | `resultados/P28_n35_J250.npz`, `P28_n35_J500.npz`, `P28_n35_J1000.npz` |
+| `python tutoriales/P28_ciclado.py` | `resultados/P28_fig1_mecanismos.png`, `resultados/P28_fig2_ciclos.png` |
+| `python tutoriales/P28_tablas.py --ciclos_por_dia 9 --precio_clp_m3 2222.52` | `resultados/tabla1_balance.md`, `tabla1_por_tramo.md`, `tabla_agua_ciclo.md`, `tabla_comparacion.md`, `tabla2_dia.md` (y sus `.csv`) |
+| `python tutoriales/P28_figura_principal.py` | `resultados/P28_fig_principal.png` |
+| `python resultados_extra/P28_base_vs_nuevo.py` | `resultados_extra/tabla_base_vs_nuevo.md`, `resultados_extra/P28_fig_base_vs_nuevo.png` |
+| `python resultados_extra/ampliado/P28_ampliado.py --extra ambos` | `resultados_extra/ampliado/tabla_ampliado_largo.md`, `P28_fig_extraA_largo.png`, `tabla_ampliado_humedad.md`, `P28_fig_extraB_humedad.png` |
+
+**3. Orden**
+
+1. `P28_inicio.py` (caso base) no depende de nada y no es requisito de ningún otro paso: se puede correr en cualquier momento.
+2. `P28_resultados_n35.py` tampoco depende de nada más que el entorno instalado, pero es requisito de los pasos 4, 5, 6 y 7: hay que correrlo antes que esos cuatro.
+3. `P28_ciclado.py` no depende de ningún otro paso: se puede correr en cualquier momento.
+4. `P28_tablas.py` necesita los `.npz` del paso 2.
+5. `P28_figura_principal.py` necesita los `.npz` del paso 2.
+6. `P28_base_vs_nuevo.py` necesita los `.npz` del paso 2 **y** `resultados/tabla2_dia.csv` del paso 4: correrlo después de esos dos.
+7. `P28_ampliado.py` necesita los `.npz` del paso 2 (no necesita el paso 4).
+
+**4. Caso base y caso nuevo**
+
+- **Caso base** (código recibido, sin modificar): `tutoriales/P28_inicio.py`.
+
+- **Caso nuevo** (todo lo que agregué yo encima del código recibido): `P28_resultados_n35.py`, `P28_ciclado.py`, `P28_tablas.py`, `P28_figura_principal.py`, `P28_base_vs_nuevo.py`, `P28_ampliado.py`.
+
+La única corrección que toqué dentro de `rfbmodel1D/` (`submesh.py`) es anterior a todos estos scripts y se aplica por igual al caso base y al caso nuevo.
+
+## archivos o secciones afectadas: 
+esta seccion se pegó en la parte de indicar como ejecutar el caso base. 
+
+## como verifiqué el resultado:
+verifique que todos los archivos del paso a paso existieran, tuvieran el mismo nombre y fueran relevantes para mis resultados. 
+
+# Reflexión declaracion IA
+
+
+Usé Claude Code para hacer el código y verificarlo, siguiendo los pasos recomendados. Como en modo automático modificaba el código directamente, revisé lo que cambiaba y corrí los resultados para comprobar que tuvieran sentido.
+
+Para los métodos numéricos me sirvió, pero me explicó mucho más específico de lo que yo quería, con líneas de código y detalles del solver que no necesitaba para mi explicación. Por eso redacté la sección con mis palabras y dejé solo lo que podía entender y comprobar en el código.
+
+Para el paso a paso para ejecutar el código me sirvió mucho. Me ayudó a ver qué comandos faltaban en mi README y qué figuras no iban a llegar al repositorio. Me recordó hacer los commits que me faltaban.
+
+
+
+
+
