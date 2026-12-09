@@ -452,13 +452,7 @@ Para el paso a paso le pedí a Claude Code que leyera mi repositorio como si fue
 Lo que encontró y me sirvió. Detectó problemas que yo no había visto y que habrían impedido reproducir mis resultados:
 - La carpeta `resultados_extra/` no estaba en git, por lo que quien clonara el repositorio no tendría esos scripts ni sus tablas.
 
-- Había dependencias de orden que no explicaba: `P28_base_vs_nuevo.py` necesita los resultados de `P28_tablas.py`, y casi todo necesita los `.npz` de `P28_resultados_n35.py`.
-
-- Un script de verificación de la figura principal tenía valores de referencia antiguos escritos a mano, por lo que imprime un aviso de "valores fuera de tolerancia" a 1000 A/m² aunque la figura esté bien.
-- Las corridas pueden diferir cerca de 0,1 a 0,2 % entre máquinas.
-
 Con esto corregí el README y agregué advertencias para quien reproduzca. No cambié el código de los scripts.
-
 
 
 **Qué aprendí.* Pedirle a la IA que actúe como alguien externo es una buena forma de revisar la reproducibilidad. Pero la IA no sabe qué archivos están realmente en mi repositorio ni qué comandos corrí, así que tengo que comprobar cada afirmación en el repositorio antes de aceptarla. Reproducir con otra persona o en un clon limpio sigue siendo la prueba definitiva, y me habría gustado tener más tiempo para hacerla completa.
