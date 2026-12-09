@@ -306,10 +306,10 @@ Yufit, V., Hale, B., Matian, M., Mazur, P., & Brandon, N. P. (2013). Development
 
 
 # 9. Declaración IA
-Cloude Code - versión 
+Cloude Code 
 
 ## 1. Codigo 
-Se uso clode code versión  y se fue haceindo paso por paso según los pasos recomendados para cumplir los objetivos. Se usó en modo automatico, por lo que la herramienta modificó directamente el código. 
+Se uso clode code   y se fue haceindo paso por paso según los pasos recomendados para cumplir los objetivos. Se usó en modo automatico, por lo que la herramienta modificó directamente el código. 
 
 ## 2. metodos numerricos
 - prompt : ahora que el codigo esta listo necesito entender como se hizo. Solo lee, no modifiques ni crees archivos nuevos ni toques los resultados. tengo que hacer la epxlicacion de motodos numeroicos que incluye decribir como se resuelve cada ecuacion, detallar como se implemento numericamente la modificacion y si geneor problemas de estabilidad o presicion. me puedes decir que problemas de estabilidad o precision aparecieron en la ejecucion del codigo y como se resolvieron las ecuaciones princiapales . no modifiques nada del codigo.
@@ -439,10 +439,30 @@ Todos se corren desde la raíz del repositorio.
 La única corrección que toqué dentro de `rfbmodel1D/` (`submesh.py`) es anterior a todos estos scripts y se aplica por igual al caso base y al caso nuevo.
 
 ## archivos o secciones afectadas: 
-esta seccion se pegó en la parte de indicar como ejecutar el caso base. 
+esta seccion se pegó en la parte de indicar como ejecutar el caso base en la seccion de reproducibilidad y verificación. 
 
 ## como verifiqué el resultado:
 verifique que todos los archivos del paso a paso existieran, tuvieran el mismo nombre y fueran relevantes para mis resultados. 
+
+
+## Reflexión sobre el uso de la IA en el paso a paso para reproducir los resultados
+
+Para el paso a paso le pedí a Claude Code que leyera mi repositorio como si fuera una persona que no conoce mi proyecto y que solo tuviera el link. Le pedí que no ejecutara ni modificara nada. Este uso me sirvió mucho, más que cualquier otro, porque yo ya conocía mi código y no veía lo que le faltaba a alguien que llega desde cero.
+
+Lo que encontró y me sirvió. Detectó problemas que yo no había visto y que habrían impedido reproducir mis resultados:
+- La carpeta `resultados_extra/` no estaba en git, por lo que quien clonara el repositorio no tendría esos scripts ni sus tablas.
+
+- Había dependencias de orden que no explicaba: `P28_base_vs_nuevo.py` necesita los resultados de `P28_tablas.py`, y casi todo necesita los `.npz` de `P28_resultados_n35.py`.
+
+- Un script de verificación de la figura principal tenía valores de referencia antiguos escritos a mano, por lo que imprime un aviso de "valores fuera de tolerancia" a 1000 A/m² aunque la figura esté bien.
+- Las corridas pueden diferir cerca de 0,1 a 0,2 % entre máquinas.
+
+Con esto corregí el README y agregué advertencias para quien reproduzca. No cambié el código de los scripts.
+
+
+
+**Qué aprendí.* Pedirle a la IA que actúe como alguien externo es una buena forma de revisar la reproducibilidad. Pero la IA no sabe qué archivos están realmente en mi repositorio ni qué comandos corrí, así que tengo que comprobar cada afirmación en el repositorio antes de aceptarla. Reproducir con otra persona o en un clon limpio sigue siendo la prueba definitiva, y me habría gustado tener más tiempo para hacerla completa.
+
 
 # Reflexión declaracion IA
 
