@@ -1,0 +1,4 @@
+J_Apm2,agua_ciclo1_mL_caso_base,agua_ciclo_estable_mL_caso_nuevo,diferencia_relativa_pct,cambio_volumen_35ciclos_pct_caso_base,cambio_volumen_35ciclos_pct_caso_nuevo,agua_dia_mL_celda_caso_base,costo_clp_dia_celda_caso_base,agua_dia_mL_celda_caso_nuevo,costo_clp_dia_celda_caso_nuevo
+250,1.0001,1.0241,2.395,0.0,7.1261,no disponible,no disponible,9.216,0.02048383
+500,0.9679,0.9878,2.058,0.0,6.8771,no disponible,no disponible,8.891,0.01975957
+1000,0.8988,0.8003,-10.959,0.0,5.6102,no disponible,no disponible,7.203,0.01600842
